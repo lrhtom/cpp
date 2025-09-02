@@ -1,0 +1,1109 @@
+///注意
+注意迭代器（是一种指针）比如a.begin()输出需要*a.begin()
+全局变量默认初始化为0，而在main中定义，存放的则是原本内存中的数据
+在 C++ 里，一个 \ 代表的是字符串转义可以输出一些不能输出的东西比如cout<<"输入字符串\\n";
+不会空格
+static 除了可以声明静态成员变量，还可以声明静态成员函数
+最大值取值：int max=LONG_MAX;
+需要#include <limits>
+__int64 a;
+也是可以设值,或者unsigned __int64 int m=0;
+一起用
+'\0'是字符串结束标准 'EOF'是文件结束
+///头文件
+#include <bits/stdc++.h>//背 
+#include<iostream>//背 
+#include <limits>
+#include <cmath>//背 
+#include <ctime>//背 
+#include<cstdio>//背 
+#include <iomanip>//背 
+#include <cstring>
+#include <thread>
+#include <fstream>
+#include <cctype>
+#include <typeinfo>//获取变量的类型
+#include <regex>//正则表达式 
+#include <immintrin.h>(指令集)
+/*下面stl*/
+#include<algorithm>
+#include <string>//背
+#include<list>
+#include <sstream>
+#include<deque>
+#include<queue>
+#include<stack>
+#include<map>
+#include<set>
+///命名域
+using std::setw;
+using namespace std;
+using std::endl;
+using std::cout;
+using std::cin;
+///特殊定义
+const int inf = 0x3f3f3f3f;
+///优化
+#pragma GCC optimize(3,"Ofast","inline")//o3优化 
+/*下面是顶级优化只可以用于c++*/
+#pragma GCC optimize(1)
+#pragma GCC optimize(2)
+#pragma GCC optimize(3)
+#pragma GCC optimize("Ofast")
+#pragma GCC optimize("inline")
+#pragma GCC optimize("-fgcse")
+#pragma GCC optimize("-fgcse-lm")
+#pragma GCC optimize("-fipa-sra")
+#pragma GCC optimize("-ftree-pre")
+#pragma GCC optimize("-ftree-vrp")
+#pragma GCC optimize("-fpeephole2")
+#pragma GCC optimize("-ffast-math")
+#pragma GCC optimize("-fsched-spec")
+#pragma GCC optimize("unroll-loops")
+#pragma GCC optimize("-falign-jumps")
+#pragma GCC optimize("-falign-loops")
+#pragma GCC optimize("-falign-labels")
+#pragma GCC optimize("-fdevirtualize")
+#pragma GCC optimize("-fcaller-saves")
+#pragma GCC optimize("-fcrossjumping")
+#pragma GCC optimize("-fthread-jumps")
+#pragma GCC optimize("-funroll-loops")
+#pragma GCC optimize("-fwhole-program")
+#pragma GCC optimize("-freorder-blocks")
+#pragma GCC optimize("-fschedule-insns")
+#pragma GCC optimize("inline-functions")
+#pragma GCC optimize("-ftree-tail-merge")
+#pragma GCC optimize("-fschedule-insns2")
+#pragma GCC optimize("-fstrict-aliasing")
+#pragma GCC optimize("-fstrict-overflow")
+#pragma GCC optimize("-falign-functions")
+#pragma GCC optimize("-fcse-skip-blocks")
+#pragma GCC optimize("-fcse-follow-jumps")
+#pragma GCC optimize("-fsched-interblock")
+#pragma GCC optimize("-fpartial-inlining")
+#pragma GCC optimize("no-stack-protector")
+#pragma GCC optimize("-freorder-functions")
+#pragma GCC optimize("-findirect-inlining")
+#pragma GCC optimize("-frerun-cse-after-loop")
+#pragma GCC optimize("inline-small-functions")
+#pragma GCC optimize("-finline-small-functions")
+#pragma GCC optimize("-ftree-switch-conversion")
+#pragma GCC optimize("-foptimize-sibling-calls")
+#pragma GCC optimize("-fexpensive-optimizations")
+#pragma GCC optimize("-funsafe-loop-optimizations")
+#pragma GCC optimize("inline-functions-called-once")
+#pragma GCC optimize("-fdelete-null-pointer-checks")
+#pragma G++ optimize(1)
+#pragma G++ optimize(2)
+#pragma G++ optimize(3)
+#pragma G++ optimize("Ofast")
+#pragma G++ optimize("inline")
+#pragma G++ optimize("-fgcse")
+#pragma G++ optimize("-fgcse-lm")
+#pragma G++ optimize("-fipa-sra")
+#pragma G++ optimize("-ftree-pre")
+#pragma G++ optimize("-ftree-vrp")
+#pragma G++ optimize("-fpeephole2")
+#pragma G++ optimize("-ffast-math")
+#pragma G++ optimize("-fsched-spec")
+#pragma G++ optimize("unroll-loops")
+#pragma G++ optimize("-falign-jumps")
+#pragma G++ optimize("-falign-loops")
+#pragma G++ optimize("-falign-labels")
+#pragma G++ optimize("-fdevirtualize")
+#pragma G++ optimize("-fcaller-saves")
+#pragma G++ optimize("-fcrossjumping")
+#pragma G++ optimize("-fthread-jumps")
+#pragma G++ optimize("-funroll-loops")
+#pragma G++ optimize("-fwhole-program")
+#pragma G++ optimize("-freorder-blocks")
+#pragma G++ optimize("-fschedule-insns")
+#pragma G++ optimize("inline-functions")
+#pragma G++ optimize("-ftree-tail-merge")
+#pragma G++ optimize("-fschedule-insns2")
+#pragma G++ optimize("-fstrict-aliasing")
+#pragma G++ optimize("-fstrict-overflow")
+#pragma G++ optimize("-falign-functions")
+#pragma G++ optimize("-fcse-skip-blocks")
+#pragma G++ optimize("-fcse-follow-jumps")
+#pragma G++ optimize("-fsched-interblock")
+#pragma G++ optimize("-fpartial-inlining")
+#pragma G++ optimize("no-stack-protector")
+#pragma G++ optimize("-freorder-functions")
+#pragma G++ optimize("-findirect-inlining")
+#pragma G++ optimize("-frerun-cse-after-loop")
+#pragma G++ optimize("inline-small-functions")
+#pragma G++ optimize("-finline-small-functions")
+#pragma G++ optimize("-ftree-switch-conversion")
+#pragma G++ optimize("-foptimize-sibling-calls")
+#pragma G++ optimize("-fexpensive-optimizations")
+#pragma G++ optimize("-funsafe-loop-optimizations")
+#pragma G++ optimize("inline-functions-called-once")
+#pragma G++ optimize("-fdelete-null-pointer-checks")
+
+/*end*/
+///指令集优化
+#include <immintrin.h>
+#pragma GCC target("avx,avx2")
+///主函数里面优化(流同步的取消流同步的取消)
+ios::sync_with_stdio(false);
+cin.tie(0);
+cout.tie(0);
+///进制转换
+#include<cstdlib>
+#include<iostream>
+using namespace std;
+int main() {
+	int num = 10123;
+	char str[100];
+	itoa(num, str, 16);  //c++中一般用_itoa，用itoa也行,num是一个int型的，是要转化的10进制数，str是转化结果，后面的值为目标进制
+	cout<<str;
+	return 0;
+}
+///随机数
+srand(time(NULL));
+inline int rd(int n1,int n2) {
+	return (rand()%(n2-n1+1)+n1);
+}
+///位运算
+
+cout<<(1<<20);
+2的20次方
+
+#include<iostream>
+using namespace std;
+int main() {
+	//&（按位与） —— 左右两边都是1，答案就是1.（与条件&&的判定是一致的）
+	int a=0,b=0;
+	cout << (a&b) <<endl ;
+	a=7,b=28;
+	//7的二进制是00111 28是11100 所以00111&11100只有第三个数一样的00100所以是4的二进制
+	cout << (a&b) <<endl ;
+	//（按位或） —— 左右两边有1，答案就是1（与条件||的判定是一致的）
+	a=0,b=0;
+	cout << (a|b) <<endl ;
+	//7的二进制是00111 28是11100 00111|11100出11111=31
+	a=7,b=28;
+	cout << (a|b) <<endl ;
+	//^（按位异或） —— 左右两边相同为0，不同为1
+	a=0,b=0;
+	cout << (a^b) <<endl ;
+	a=1,b=0;
+	cout << (a^b) <<endl ;
+	//7的二进制是00111 28是11100 00111^11100出11011=27
+	a=7,b=28;
+	cout << (a^b) <<endl ;
+	//~（取反） —— ~运算的定义把内存中的0和1全部取反，所以~运算时要格外小心，你需要注意整数类型有没符号，如果~的对象是无符号整数（不能表示负数），那么他的值就是它与它的上界限的之差。
+	a=7,b=2;
+	cout << ~a <<endl ;
+	//<<运算（左移运算）7的二进制是00111左移2位得 0011100得 a乘以2的b次方即左移几次乘几次2
+	cout<< (a<<(b-1)) <<endl;//表示把a转为二进制后左移b位
+	//>>运算（右移运算）7的二进制是01000 右移2位得00010 相当于a除以2的b次方（取整）（即右移几次除以几次2，取整数）
+	a=8,b=2;
+	cout<< (a>>b) <<endl;
+}
+///输入与输出
+#include <iostream>
+using namespace std;
+int main() {
+	string a,b;
+	char url[30] = {0};
+	cin.getline(url, 30);
+	cout << "读取了 "<<cin.gcount()<<" 个字符" << endl;
+	cout<<url;
+	getline(cin,a,'\n');
+	getchat();//重置读取
+	getline(cin,a,'\n');
+	getchat();
+	return 0;
+}
+//io输出和格式化输出
+/*skipws=0x0001,    //跳过输入中的空白字符
+    left=0x0002,                 //输出左对齐
+    right=0x0004,        //输出右对齐
+    internal=0x0008,            //在输出符号或数制字符后填充
+    dec=0x0010,                    //在输入输出时将数据按十进制处理
+    oct=0x0020,                    //在输入输出时将数据按八进制处理
+    hex=0x0040,                    //在输入输出时将数据按十六进制处理
+    showbase=0x0080,            //在输出时带有表示数制基的字符
+    showpoint=0x0100,        //输出浮点数时,必定带小数点
+    uppercase=0x0200,    //输出十六进制,用大写
+    showpos=0x0400,        //输出正数时,加”+”号
+    scientific=0x0800,        //科学数方式输出浮点数
+    fixed=0x1000,        //定点数方式输出实数
+    unitbuf=0x2000,        //插入后,立即刷新流
+    stdio=0x4000//插入后,立即刷新stdout和stderr
+    */
+#include<iostream>
+#include <iomanip>
+using namespace std;
+int main() {
+	cout << setfill('*')
+	     <<setw(9)<<"asdads"<<endl
+	     <<setw(9)<<"asds"<<endl
+	     <<setw(9)<<"ads"<<endl;
+	cout<<setfill(' ');
+	cout<<right<<setw(9)<<"asdas"<<setw(9)<<"asdas"<<setw(9)<<"asdas"<<endl;
+	cout<<left<<setw(9)<<"asdas"<<setw(9)<<"asdas"<<setw(9)<<"asdas"<<endl;
+
+	return 0;
+}
+//基本
+#include<iostream>
+using namespace std;
+int main() {
+	string a,b,c;
+	char a1[100],b1[100],c1[100];
+	char a2,b2,c2;
+	/*输入流对象*/
+	cout<<"输入字符"<<endl;
+	cin>>a;
+	cout<<a<<endl;
+	cout<<"输入字符输入2停止"<<endl;
+	getline(cin,b,'2');
+	cout<<b<<endl;
+	cout<<"输入字符输入0或字符数大于40停止"<<endl;
+	cin.getline(a1,40,'0');
+	cout<<a1<<endl;
+	cout<<"输入一个字符如果是0那么输出no"<<endl;
+	while(cin.get(a2)) {
+		if(a2=='0') {
+			cout<<"no"<<endl;
+			break;
+		} else {
+			cout<<"yess"<<endl;
+			break;
+		}
+	}
+
+	cout<<"输入字符换行或字符数大于10停止"<<endl;
+	cin.get(c1, 10, '\n');
+	cout<<c1;
+	cout<<"字节大小"<<cin.gcount()<<endl;//返回上次从输入流提取出的字符个数
+	cout<<cin.peek();//返回上次从输入中的第一个字符，但并不是提取该字符(ascii码)
+	cout<<endl<<"输入a前或字小于6"<<endl;
+	cin.ignore(6,'a');
+	cin>>c;
+	cout<<c;
+	/*输出流对象*/
+	cout<<"输入一个字符如果是0那么输出no"<<endl;
+	string a3="asdasdzaaa",b3,c3;
+	char a4[100],b4[100],c4[100];
+	char a5,b5,c5;
+	while(cout.put(a5)) {
+		if(a5=='0') {
+			cout<<"no";
+			break;
+		} else {
+			cout<<"yess";
+			break;
+		}
+	}
+	cout<<endl<<"输入一个字符串只会输出6个"<<endl;
+	cin>>a4;
+	cout.write(a4, 6);//第一个参数 a4 表示字符数组；第二个参数 count 表示输出的字符个数
+	/*输出流对象符号
+	 endl——Insert newline and flush (刷新缓存区并插入换行符)
+	ends——Insert null character (插入空字符)
+	flush——Flush stream buffer (刷新流缓存区)
+	*/
+	cout<<endl<<"endl刷新缓存区并插入换行符 ends插入空字符 flush刷新流缓存区"<<endl;
+	cout<<"1"<<endl<<"2"<<ends<<"3"<<flush<<"4";
+
+	return 0;
+}
+//快读
+#include<iostream>
+#include<cstdio>
+using namespace std;
+int read() {
+	int f=1,k=0;
+	char c=getchar();//读入一个字符
+	//非数字
+	while(c<'0'||c>'9') { //读到空格后
+		if(c=='-') //读到负数
+			f=-1;//保留负号
+		c=getchar();//两个功能：读取负号后面的数字或者读入空格等。
+	}
+	//数字
+	while(c>='0'&&c<='9') {
+		k=k*10+c-'0';
+		c=getchar();//一位一位读入数字
+	}
+	return f*k;
+}
+int main() {
+	int n,a[100];
+	cin>>n;
+	for(int i=0; i<n; i++) {
+		a[i]=read();//a数组保存读入的数据
+		cout<<endl<<a[i];
+	}
+	return 0;
+}
+//浮点数保留
+#include <iostream>
+#include <iomanip>
+using namespace std;
+int main() {
+	float a = 0.20001;
+	cout.setf(ios::fixed);
+	cout << "a=" <<fixed<< setprecision(2) << a <<endl; //输出结果为a=0.20
+	cout.unsetf(ios::fixed);
+	cout << "a=" << setprecision(2) << a <<endl; //输出结果为a=0.2
+	return 0;
+}
+//初级进制转换
+#include<iostream>
+#include<sstream>
+using namespace std;
+int main(void) {
+	string s1,s2;
+	int a=30;
+	stringstream ss;
+	ss<<oct<<a;        //10进制转成八进制读入流中，再以字符串输出
+	ss>>s1;
+	cout<<s1<<endl;        //输出：36
+	ss.clear();		//不清空可能会出错。
+	ss<<hex<<a;		 //10进制转成十六进制读入流中，，再以字符串输出
+	ss>>s2;
+	cout<<s2<<endl;        //输出：1e
+	return 0;
+}
+///声音
+\a (警报
+///三元运算符
+#include<iostream>
+    using namespace std;
+int main() {
+	int a=3,b=3;
+	a>b ? cout<<1 : cout<<2;//a如果大于bcout<<1不大于cout<<2
+}
+///变量
+//a++和++a
+#include<iostream>
+using namespace std;
+int main() {
+	int a=3,b=3;
+	a= b++;//a先等于b之后b++
+	cout<<a<<" "<<b<<endl;
+	a= ++b;//b先++之后b等于a
+	cout<<a<<" "<<b;
+}
+//访问
+#include<iostream>
+using namespace std;
+int c=100;
+int main() {
+	int c=10;
+	cout<<c<<endl;
+	cout<<::c<<endl;
+}
+//最值
+#include<iostream>
+#include <limits>
+using namespace std;
+int main() {
+	cout<<"The number of bits in a byte "<<CHAR_BIT<<endl;
+	cout<<"The minimum value of SIGNED CHAR = "<<SCHAR_MIN<<endl;
+	cout<<"The maximum value of SIGNED CHAR = "<<SCHAR_MAX<<endl;
+	cout<<"The maximum value of UNSIGNED CHAR = "<<UCHAR_MAX<<endl;
+	cout<<"The minimum value of SHORT INT = "<<SHRT_MIN<<endl;
+	cout<<"The maximum value of SHORT INT = "<<SHRT_MAX<<endl;
+	cout<<"The minimum value of INT = "<<INT_MIN<<endl;
+	cout<<"The maximum value of INT = "<<INT_MAX<<endl;
+	cout<<"The minimum value of CHAR = "<<CHAR_MIN<<endl;
+	cout<<"The maximum value of CHAR = "<<CHAR_MAX<<endl;
+	cout<<"The minimum value of LONG = "<<LONG_MIN<<endl;
+	cout<<"The maximum value of LONG = "<<LONG_MAX<<endl;
+	cout<<"The minimum value of LONG = "<<LONG_MIN<<endl;
+	cout<<"The maximum value of LONG = "<<LONG_MAX<<endl;
+	return 0;
+}
+
+//类型转换
+/字符串转数字
+#include<iostream>
+using namespace std;
+int main() {
+	string s1;
+	string s2;
+	cin>>s1>>s2;
+	int i = stoi(s1);
+	long l = stol(s1);
+	float f = stof(s2);
+	double d = stod(s2);
+	cout<<i<<endl;
+	cout<<l<<endl;
+	cout<<f<<endl;
+	cout<<d<<endl;
+	i=stol(s1);
+	cout<<i<<endl;
+	return 0;
+}
+/数字转字符串
+#include<iostream>
+using namespace std;
+int main() {
+	int i = 123;
+	float f = 1.234;
+	double d = 2.012;
+	string a=to_string(i);
+	cout<<a<<endl;
+	a=to_string(f);
+	cout<<a<<endl;
+	a=to_string(d);
+	cout<<a<<endl;
+	return 0;
+}
+/数字转字符，字符转数字
+#include<iostream>
+using namespace std;
+int main() {
+	char ch = 'A';
+//字符->数字
+	cout<<int(ch)<<endl;//输出65
+	cout<<ch-'0'+49<<endl;//ch-'0'+48 ('0'的ASCII为48）
+//数字->字符
+	int i=1;
+	cout<<char(i+'0')<<endl;//输出1
+	cout<<char(i+'a')<<endl;//输出b
+	return 0;
+}
+// template万能变量
+/定义
+#include<iostream>
+#include<windows.h>
+using namespace std;
+template<typename t>\\定义万能变量
+t f1(t n,t n1) {
+	if(n>n1) {
+		return n;
+	} else {
+		return n1;
+	}
+}
+int main() {
+	int op=0;
+	while(1) {
+		system("cls");
+		cout<<"万能比大小"<<endl<<"输入模式1.int 2.float 3.char 4.string";
+		cin>>op;
+		cout<<"请输入两个对应变量";
+		switch(op) {
+			case 1:
+				int n1,n2;
+				cin>>n1>>n2;
+				cout<<"greater one is:"<<f1(n1,n2);;
+				break;
+			case 2:
+				float n3,n4;
+				cin>>n3>>n4;
+				cout<<"greater one is:"<<f1(n3,n4);;
+				break;
+			case 3:
+				char n5,n6;
+				cin>>n5>>n6;
+				cout<<"greater one is:"<<f1(n5,n6);;
+				break;
+			case 4:
+				string n7,n8;
+				cin>>n7>>n8;
+				cout<<"greater one is:"<<f1(n7,n8);;
+				break;
+		}
+		system("pause");
+	}
+
+	return 0;
+}
+//一些模板
+/交换函数
+template<typename T>   //定义模板参数T可以用typename，也可以用class,都一样，若定义多个：template<typename T1，typename T2>
+void Swaps(T &x1, T &x2) { //元素1，元素2
+	T tmp = x1;
+	x1 = x2;
+	x2 = tmp;
+}
+/获取位数
+x=99999;
+  i = x/1%10;//个位
+  j = x/10%10;//十位
+  z = x/100%10; //百位
+  y = x/1000%10; //千位
+  m = x/10000%10; //万位
+  /数字对换
+  int a,b,c,d;
+  a=b;
+  b=c;
+  c=d;
+  d=a;
+
+//const(将变量定义为常量，防止意外的修改，增强程序的健壮性)
+#include<iostream>
+  using namespace std;
+int main() {
+	int a=0;
+	const int a1=10;//必须有值，后面无法修改
+	const int *p=&a;//必须有值，*p后面无法修改a可以改,*p的指向可以改，
+	int *p2=&a;
+	p=p2;//不能把常量指针赋给非常量指针反之可以
+	p2=(int*)p;//强制类型转换可以
+
+	cout<<a1<<endl<<*p<<endl<<*p2;
+	return 0;
+}
+//布尔形
+#include <iostream>
+using namespace std;
+int main() {
+	int a, b,c[100];
+	bool flag;  //定义布尔变量
+	cin>>a>>b;
+	flag = a > b;
+	cout<<"flag = "<<flag<<endl;
+	return 0;
+}
+//储存类型
+#include<iostream>
+using namespace std;
+extern int d=0;//通常在模块的头文件中对本模块供给其他模块引用的函数和全局变量以关键字extern
+int main() {
+	auto a=0; // a 是 int,auto必须有初始值
+	register int b=0; //可以加速运行
+	static int c=0;
+	return 0;
+}
+//属性获取
+/ 最大值
+#include<iostream>
+#include <limits>
+using namespace std;
+int main() {
+	cout << "type: \t\t" << "************size**************"<< endl;
+	cout << "bool: \t\t" << "所占字节数：" << sizeof(bool);
+	cout << "\t最大值：" << (numeric_limits<bool>::max)();
+	cout << "\t\t最小值：" << (numeric_limits<bool>::min)() << endl;
+	cout << "char: \t\t" << "所占字节数：" << sizeof(char);
+	cout << "\t最大值：" << (numeric_limits<char>::max)();
+	cout << "\t\t最小值：" << (numeric_limits<char>::min)() << endl;
+	cout << "signed char: \t" << "所占字节数：" << sizeof(signed char);
+	cout << "\t最大值：" << (numeric_limits<signed char>::max)();
+	cout << "\t\t最小值：" << (numeric_limits<signed char>::min)() << endl;
+	cout << "unsigned char: \t" << "所占字节数：" << sizeof(unsigned char);
+	cout << "\t最大值：" << (numeric_limits<unsigned char>::max)();
+	cout << "\t\t最小值：" << (numeric_limits<unsigned char>::min)() << endl;
+	cout << "wchar_t: \t" << "所占字节数：" << sizeof(wchar_t);
+	cout << "\t最大值：" << (numeric_limits<wchar_t>::max)();
+	cout << "\t\t最小值：" << (numeric_limits<wchar_t>::min)() << endl;
+	cout << "short: \t\t" << "所占字节数：" << sizeof(short);
+	cout << "\t最大值：" << (numeric_limits<short>::max)();
+	cout << "\t\t最小值：" << (numeric_limits<short>::min)() << endl;
+	cout << "int: \t\t" << "所占字节数：" << sizeof(int);
+	cout << "\t最大值：" << (numeric_limits<int>::max)();
+	cout << "\t最小值：" << (numeric_limits<int>::min)() << endl;
+	cout << "unsigned: \t" << "所占字节数：" << sizeof(unsigned);
+	cout << "\t最大值：" << (numeric_limits<unsigned>::max)();
+	cout << "\t最小值：" << (numeric_limits<unsigned>::min)() << endl;
+	cout << "long: \t\t" << "所占字节数：" << sizeof(long);
+	cout << "\t最大值：" << (numeric_limits<long>::max)();
+	cout << "\t最小值：" << (numeric_limits<long>::min)() << endl;
+	cout << "unsigned long: \t" << "所占字节数：" << sizeof(unsigned long);
+	cout << "\t最大值：" << (numeric_limits<unsigned long>::max)();
+	cout << "\t最小值：" << (numeric_limits<unsigned long>::min)() << endl;
+	cout << "double: \t" << "所占字节数：" << sizeof(double);
+	cout << "\t最大值：" << (numeric_limits<double>::max)();
+	cout << "\t最小值：" << (numeric_limits<double>::min)() << endl;
+	cout << "long double: \t" << "所占字节数：" << sizeof(long double);
+	cout << "\t最大值：" << (numeric_limits<long double>::max)();
+	cout << "\t最小值：" << (numeric_limits<long double>::min)() << endl;
+	cout << "float: \t\t" << "所占字节数：" << sizeof(float);
+	cout << "\t最大值：" << (numeric_limits<float>::max)();
+	cout << "\t最小值：" << (numeric_limits<float>::min)() << endl;
+	cout << "size_t: \t" << "所占字节数：" << sizeof(size_t);
+	cout << "\t最大值：" << (numeric_limits<size_t>::max)();
+	cout << "\t最小值：" << (numeric_limits<size_t>::min)() << endl;
+	cout << "string: \t" << "所占字节数：" << sizeof(string) << endl;
+	// << "\t最大值：" << (numeric_limits<string>::max)() << "\t最小值：" << (numeric_limits<string>::min)() << endl;
+	cout << "type: \t\t" << "************size**************"<< endl;
+	return 0;
+}
+/种类
+#include<iostream>
+#include <typeinfo>
+using namespace std;
+int main() {
+	int v;
+	cout<<typeid(v).name()<<endl;//i
+	float v1;
+	cout<<typeid(v1).name()<<endl;//f
+	double v2;
+	cout<<typeid(v2).name()<<endl;//d
+	string v3;
+	cout<<typeid(v3).name()<<endl;//Ss
+	char v4;
+	cout<<typeid(v4).name()<<endl;//c
+	int v5[100];
+	cout<<typeid(v5).name()<<endl;//A100_i
+	char v6[100];
+	cout<<typeid(v6).name()<<endl;//A100_c
+	char v7[100][100];
+	cout<<typeid(v7).name()<<endl;//A100_A100_c
+	int v8[100][100];
+	cout<<typeid(v8).name()<<endl;//A100_A100_i
+	return 0;
+}
+
+/字符种类判断
+#include<iostream>
+#include<ctype.h>
+using namespace std;
+int main() {
+	string s;
+	cin>>s;
+	if(isalnum(s[0])) { //数字或字母字符，函数返回非零值，否则返回零值
+		cout<<"yes";
+	}
+	if(isalpha(s[0])) { //如果参数是字母字符，函数返回非零值，否则返回零值。
+		cout<<"yes1";
+	}
+	if(iscntrl(s[0])) { //如如果参数是控制字符（0和0x1F之间的字符，或者等于0x7F）函数返回非零值，否则返回零值。
+		cout<<"yes2";
+	}
+	if(isdigit(s[0])) { //如果参数是0到9之间的数字字符，函数返回非零值，否则返回零值.
+		cout<<"yes3";
+	}
+	if(isgraph(s[0])) { //如果参数是除空格外的可打印字符（可见的字符），函数返回非零值，否则返回零值
+		cout<<"yes4";
+	}
+	if(islower(s[0])) { //如果参数是小写字母字符，函数返回非零值，否则返回零值。
+		cout<<"yes5";
+	}
+	if(isprint(s[0])) { //如果参数是可打印字符（包括空格），函数返回非零值，否则返回零值。
+		cout<<"yes6";
+	}
+	if(ispunct(s[0])) { //如果参数是除字母，数字和空格外可打印字符，函数返回非零值，否则返回零值。
+		cout<<"yes7";
+	}
+	if(isspace(s[0])) { //如果参数是空格类字符（即：单空格，制表符，垂直制表符，满页符，回车符，新行符），函数返回非零值，否则返回零值
+		cout<<"yes8";
+	}
+	if(isupper(s[0])) { //如果参数是大写字母字符，函数返回非零值，否则返回零值。
+		cout<<"yes9";
+	}
+	if(isxdigit(s[0])) { //如果参数是十六进制数字字符（即：A-F, a-f, 0-9），函数返回非零值，否则返回零值
+		cout<<"yes10";
+	}
+	return 0;
+}
+//算术运算符
+#include <iostream>
+using namespace std;
+int main() {
+	int a = 21;
+	int b = 10;
+	int c;
+	c = a + b;
+	cout << "Line 1 - c 的值是 " << c << endl ;
+	c = a - b;
+	cout << "Line 2 - c 的值是 " << c << endl ;
+	c = a * b;
+	cout << "Line 3 - c 的值是 " << c << endl ;
+	c = a / b;
+	cout << "Line 4 - c 的值是 " << c << endl ;
+	c = a % b;
+	cout << "Line 5 - c 的值是 " << c << endl ;
+	int d = 10;   //  测试自增、自减
+	c = d++;
+	cout << "Line 6 - c 的值是 " << c << endl ;
+	d = 10;    // 重新赋值
+	c = d--;
+	cout << "Line 7 - c 的值是 " << c << endl ;
+	return 0;
+}
+
+//引用与指针
+int main () {
+	// 声明简单的变量
+	int    i,n;
+	double d;
+	const int& n1=n;//常引用,无法编辑
+
+
+	// 声明引用变量
+	int&    r = i;
+	double& s = d;
+	int *a=&i;
+
+	i = 5;
+	cout << "Value of i : " << i << endl;
+	cout << "Value of i reference : " << r  << endl;
+	cout << "Value of r local：" << &r  << endl;
+	cout << "Value of a local：" << a  << endl;
+	cout << "Value of i local : " << &i  << endl;
+	cout << "Value of a local：" << *a  << endl;
+	cout << "Value of a local：" << &a  << endl;
+	d = 11.7;
+	cout << "Value of d : " << d << endl;
+	cout << "Value of d reference : " << s  << endl;
+
+	r=20;
+	cout << "Value of i : " << i << endl;
+	cout << "Value of r reference : " << r  << endl;
+	return 0;
+}
+/引用作为函数
+#include<iostream>
+using namespace std;
+float temp;
+float fn1(float r) {
+	temp=r*r*3.14;
+	return temp;
+}
+float &fn2(float r) { //&说明返回的是temp的引用，换句话说就是返回temp本身
+	temp=r*r*3.14;
+	return temp;
+}
+int main() {
+	float a=fn1(5.0); //case 1：返回值
+	//float &b=fn1(5.0); //case 2:用函数的返回值作为引用的初始化值 [Error] invalid initialization of non-const reference of type 'float&' from an rvalue of type 'float'
+	//（有些编译器可以成功编译该语句，但会给出一个warning）
+	float c=fn2(5.0);//case 3：返回引用
+	float &d=fn2(5.0);//case 4：用函数返回的引用作为新引用的初始化值
+	cout<<a<<endl;//78.5
+	//cout<<b<<endl;//78.5
+	cout<<c<<endl;//78.5
+	cout<<d<<endl;//78.5
+	return 0;
+}
+/函数调用作为左值
+#include<iostream>
+using namespace std;
+int& maxs(int & n1,int & n2) {
+	return n1>n2 ? n1:n2;
+}
+int main () {
+	int x,y;
+	cin>>x>>y;
+	maxs(x,y)=10;//哪个大改变哪个值为10
+	cout<<x<<ends<<y<<endl;
+	return 0;
+}
+/常引用
+#include<iostream>
+using namespace std;
+int maxs(int & n1,int & n2) {
+	int m=n1>n2 ? n1:n2;
+	n1=10;
+	return m;
+}
+int maxs2(const int & n1,const int & n2) {
+	int m=n1>n2 ? n1:n2;
+	n1=10;//报错因为是常量去掉即可
+	return m;
+}
+int main () {
+	int x,y;
+	cin>>x>>y;
+	cout<<x<<ends<<y<<endl;
+	cout<<maxs(x,y)<<endl;//输出大的，将小的改为10
+	cout<<x<<ends<<y<<endl;
+	cin>>x>>y;
+	cout<<x<<ends<<y<<endl;
+	cout<<maxs2(x,y)<<endl;//输出大的，const保护不修改
+	cout<<x<<ends<<y<<endl;
+	return 0;
+}
+/指针可以跨函数改值
+#include <windows.h>
+#include <cstdio>
+#include <iostream>
+using namespace std;
+int swap(int *a,int *b) {
+	int tmp;
+	tmp=*a;
+	*a=*b;
+	*b=tmp;
+}
+int main() {
+	int n1,n2;
+	cin>>n1>>n2;
+	swap(n1,n2);
+	cout<<n1<<n2;
+}
+//时间
+#include <iostream>
+#include <ctime>
+
+using namespace std;
+
+int main( ) {
+	// 基于当前系统的当前日期/时间
+	time_t now = time(0);
+
+	cout << "1970 到目前经过秒数:" << now << endl;
+
+	tm *times = localtime(&now);
+
+	// 输出 tm 结构的各个组成部分
+	cout << "年: "<< 1900 + times->tm_year << endl;
+	cout << "月: "<< 1 + times->tm_mon<< endl;
+	cout << "日: "<<  times->tm_mday << endl;
+	cout << "时间: "<< times->tm_hour << ":";
+	cout << times->tm_min << ":";
+	cout << times->tm_sec << endl;
+}
+///高级循环
+//n++和++n的区别一个输出2440（正确）一个输出0244
+#include<iostream>
+using namespace std;
+int main() {
+	char a[1000],b[1000];
+	int n=0,i=0;
+	int num;
+	while(cin>>a[n++])
+		for(int i=0; i<n; i++) {
+			cout<<a[i];
+		}
+	cout<<endl;
+	n=0;
+	while(cin>>b[++n])
+		for(int i=0; i<n; i++) {
+			cout<<b[i];
+		}
+	cout<<endl;
+	return 0;
+}
+///动态内存
+#include<iostream>
+using namespace std;
+int main() {
+	int *p;
+	p=new int;//内存分配
+	*p=5;//设那个位置的int值为5
+	/*下面是设数组*/
+	int *pz;
+	int a;
+	int b;
+	cin>>b;
+	pz=new int[a*b];//设一个b项数组
+	for(int i=0; i<b; i++) {
+		pz[i]=i;
+		cout<<pz[i]<<endl;
+	}
+	delete p;//删除p
+	delete []pz;//删除pz
+	return 0;
+}
+
+#include<iostream>//背 
+#include<algorithm>//背 
+#include <limits>
+#include <cmath>//背 
+#include <ctime>//背 
+#include <iomanip>//背 
+using namespace std;
+class box {
+public://确定了类成员的访问属性
+	int length;   // 盒子的长度
+	int breadth;  // 盒子的宽度
+	int height;
+	int v;
+};
+int main() {
+	box b1,b2,b3;
+	//复习动态内存
+	box *box1;
+	box1=new box;
+	box1=&b1;
+	cout<<sizeof(*box1)<<endl;
+	//结束复习
+	b1.height = 5;
+	b1.length = 6;
+	b1.breadth = 7;
+	cout<<b1.height<<setw(4)<<b1.length;
+	cout<<b1.height<<setw(4)<<b1.length;
+	return 0;
+}
+//字符串(\000是结束，char a[10]是\0)
+#include<iostream>
+using namespace std;
+int main() {
+	string a="lll";
+	cout<<a;
+	return 0;
+}
+///高级函数
+//内联函数（有一定的限制，内联函数体要求代码简单，不能包含复杂的结构控制语句。如果内联函数函数体过于复杂，编译器将自动把内联函数当成普通函数来执行）
+内联函数体内不能有循环语句和switch语句；
+内联函数的定义必须出现在内联函数第一次被调用之前；
+对内联函数不能进行异常接口声明。
+#include<iostream>
+using namespace std;
+inline int fn(int a,int b) {
+return a+b;
+}
+int main() {
+int i,i2;
+cin>>i>>i2;
+cout<<fn(i,i2);
+	return 0;
+}
+//函数重载(名字一样,参数不一样）
+#include<iostream>
+using namespace std;
+int fn(int a,int b) {
+	return a+b;
+}
+int fn(int a) {
+	cout<<a<<endl;
+	return a*a;
+}
+int main() {
+	int i,i2;
+	cin>>i>>i2;
+	cout<<fn(i,i2)<<endl;
+	cout<<fn(i);
+	return 0;
+}
+//缺省函数(却少参数的函数有参数参数初始值的自动补齐，只能最右边参数缺省
+#include<iostream>
+using namespace std;
+int fn(int a,int b=0) {
+	return a+b;
+}
+int main() {
+	int i,i2;
+	cin>>i;
+	i2=i;
+	cout<<fn(i,i2)<<endl;
+	cout<<fn(i);
+	return 0;
+}
+//无名函数
+///文件读取
+//读写
+#include <fstream>
+#include <iostream>
+using namespace std;
+int main () {
+	/*
+	clients.dat” 要创建的文件的名字
+	ios::out 文件打开方式
+	ios:out 输出到文件, 删除原有内容
+	ios::app 输出到文件, 保留原有内容，总是在尾部添加
+	ios::ate 输出到文件, 保留原有内容，总是在尾部添加
+	ios::binary 以二进制文件格式打开文件
+	注：ios::app不能用来打开输入流，即不能和ios::in相配合,而ios::ate可以和ios::in配合，此时定位到文件尾；如果没有ios::in相配合而只是同ios::out配合，那么将清空原文件
+	文件名的绝对路径和相对路径
+	绝对路径:"c:\\tmp\\mydir\\some.txt"
+	相对路径：
+	当前盘符的根目录下的"\\tmp\\mydir\\some.txt"
+	当前文件夹的tmp子文件夹里面的tmp\dir\some.txt"tmp\\mydir\\some.txt"
+	当前文件夹的父文件夹下面的tmp子文件夹里面的"..\\tmp\\mydir\\some.txt"
+	当前文件夹的父文件夹的父文件夹下面的tmp子文件夹里面的"..\\..\\tmp\\mydir\\some.txt"
+	*/
+// 以覆盖写模式打开文件
+	char data[100];
+	ofstream a;//也可以直接 ofstream a.open("afile.dat");
+	a.open("afile.dat");//可以这么写 a.open("afile.dat",ios::out);多加属性可以a.open("afile.dat",ios::out|ios::binary);
+
+	cout << "Writing to the file" << endl;
+	cout << "Enter your name: ";
+	cin>>data;
+
+
+	// 向文件写入用户输入的数据endl可以换行
+	a << data << endl;
+
+	cout << "Enter your age: ";
+	cin >> data;
+	cin.ignore();
+
+	// 再次向文件写入用户输入的数据endl可以换行
+	a << data << endl;
+
+	// 关闭打开的文件
+	a.close();
+
+	// 以读模式打开文件
+	ifstream i;
+	i.open("afile.dat");
+
+	cout << "Reading from the file" << endl;
+	// 从文件读取数据
+	i >> data;
+
+	// 在屏幕上写入数据
+	cout << data << endl;
+
+	// 再次从文件读取数据，并显示它（自动读取下一行数据
+	i >> data;
+	cout << data << endl;
+
+	// 关闭打开的文件
+	i.close();
+
+	return 0;
+}
+// 读写指针
+#include <fstream>
+#include <iostream>
+using namespace std;
+int main () {
+	ifstream fin("temp.dat",ios::ate);
+//打开文件，定位文件指针到文件尾
+	int location = fin.tellg(); //取得读指针的位置
+	location = 10L;
+	fin.seekg(location); // 将读指针移动到第10个字节处
+	fin.seekg(location,ios::beg); //从头数location
+	fin.seekg(location,ios::cur); //从当前位置数location
+	fin.seekg(location,ios::end); //从尾部数location
+	return 0;
+}
+///正则表达式
+#include<regex>
+#include<iostream>
+using namespace std;
+/*
+regex_match(s,re)	目标字符串s和正则表达式re是否完全匹配
+regex_search(s,match_result,re)	目标字符串s是否存在某个子串与正则表达式re匹配
+regex_replace(s,re,s1)	用s1替换目标字符串s中与正则表达式re匹配的子串
+*/
+int main() {
+	string n;
+	cout<<"输入字符串如果是abc加上0-9一个数字加abc返回1";
+	cin>>n;
+	//在 C++ 里，一个 \ 代表的是字符串转义，所以我们的正则表达式转义要两个 \ ，所以是\\d
+	bool res = regex_match(n, regex("abc\\dabc"));
+	cout << res << endl;
+
+	cout<<"输入字符串如果是abc或acb返回1";
+	cin>>n;
+	regex r("abc|acb");//也可以直接塞表达式里面
+	res = regex_match(n, r);
+	cout << res << endl;
+
+	cout<<"输入字符串有abc返回1";
+	cin>>n;
+	res = regex_search(n, regex("abc"));
+	cout << res << endl;
+
+	cout<<"输入字符串有abc换成123";
+	cin>>n;
+	cout <<regex_replace(n, regex("abc"),"123")<< endl;
+	return 0;
+}
+\\\多线程
+\\\c++11
+\\\other
+//最大值
+/max
+#include<iostream>
+using namespace std;
+int main() {
+	int a,b;
+	cin>>a>>b;
+	cout<<max(a,b);
+	return 0;
+}

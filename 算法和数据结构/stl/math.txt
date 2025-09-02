@@ -1,0 +1,33 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+int main(){
+long long int n,n1;
+long double d,d1;
+cin>>n>>n1>>d>>d1;
+//三角函数
+cout<<sin(d)<<endl;
+cout<<cos(d)<<endl;
+cout<<tan(d)<<endl;
+//反三角函数
+cout<<asin(d)<<endl;
+cout<<acos(d)<<endl;
+cout<<atan(d)<<endl;
+//指数与对数
+cout<<log (d)<<endl;//以e为底的对数
+cout<<log10 (d)<<endl;//以10为底的对数
+cout<<pow(d,2)<<endl;//计算x的y次方 
+cout<<exp (d)<<endl;//求取自然数e的幂
+cout<<sqrt (d)<<endl;//开平方
+//取整
+cout<<ceil (d)<<endl;//取上整，返回不比x小的最小整数
+cout<<floor (d)<<endl;//取下整，返回不比x大的最大整数，即高斯函数[x]
+//绝对值
+cout<<abs(n)<<endl;//求整型的绝对值
+cout<<fabs(d)<<endl;//求整型的绝对值
+//取整与取余
+cout<<fmod(d,d1)<<endl;//返回两参数相除的余数
+//others
+cout<<hypot(d,d1)<<endl;//已知直角三角形两个直角边长度，求斜边长度
+return 0;
+}

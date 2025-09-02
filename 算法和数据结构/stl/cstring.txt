@@ -1,0 +1,9 @@
+///数组初始化 
+#include<iostream>
+#include<cstring>
+int a[10],b[10];
+int main()
+{
+	memset(a,0,sizeof(a));
+    return 0;
+}

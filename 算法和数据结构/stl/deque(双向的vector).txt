@@ -1,0 +1,16 @@
+#include<cstring>
+#include<iostream>
+#include<deque>
+using namespace std;
+int main(){
+deque<int> v;
+int n;
+cout<<"how much";
+cin>>n;
+for(int i=0;i<n;i++){
+	cin>>v[i];
+}
+for(int i=0;i<n;i++){
+	cout<<v.push_back()
+}	
+}

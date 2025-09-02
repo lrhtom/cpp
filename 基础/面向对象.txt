@@ -1,0 +1,1091 @@
+///面向对象
+//基础3类型
+注意:
+protected（受保护）成员变量或函数与私有成员十分相似，但有一点不同，protected（受保护）成员在派生类（即子类）中是可访问的
+类也是可以逻辑运算的比如if(a==b)cout<<"1";
+#include <iostream>
+#include <ctime>
+using namespace std;
+class box {
+	public://确定了类成员的访问属性：公共
+		int length;   // 盒子的长度
+		int breadth;  // 盒子的宽度
+		int height;
+		int v;
+		int get(),set(int l,int b,int h);// 成员函数声明
+	private://私有
+		int salary;//无法直接主函数使用（私有只可以在box成员函数里调用
+		int pg();
+};
+int box::get() { // 成员函数定义(不可以没有box
+	return length * breadth * height;
+}
+int box::set(int l,int b,int h) { // 成员函数定义(不可以没有box
+	salary=100;//可以在成员函数里调用
+	return l * b * h;
+}
+int box::pg() {
+	salary=100;//可以在成员函数里调用
+	return 0;
+}
+int main() {
+	box b1,b2,b3;
+	b1.height = 5;
+	b1.length = 6;
+	b1.breadth = 7;
+	b1.v = b1.height * b1.length * b1.breadth;
+	cout << "Box1 的体积：" << b1.v <<endl;
+	b1.v = b1.height * b1.length * b1.breadth;
+	cout << "Box1 的体积：" << b1.v <<endl;
+	b1.v=b1.get();
+	cout << "Box1 的体积：" << b1.v <<endl;
+	b3.v=b3.set(16.0, 8.0, 12.0);
+	cout << "Box3 的体积：" << b3.v <<endl;
+	return 0;
+}
+//this指针
+#include<iostream>
+/*
+编译器怎么知道那个对象调用那个类，this指针就是这么用的每个类自动有this指针
+静态成员函数中不能使用 this 指针！
+友元函数没有 this 指针，因为友元不是类的成员。只有成员函数才有 this 指针。
+使用“ this”指针的情况:当局部变量的名称与成员的名称相同时（成员函数的参数和成员变量重名，this区分）
+*/
+using namespace std;
+class Person {
+	private:
+		char *name;
+		int age;
+		float score;
+	public:
+		Person(char *name,int age,float score) {
+			this->name=name;
+			this->age=age;
+			this->score=score;
+		}
+		void show(void) {
+			cout<<this->name<<"的年龄:"<<this->age<<",成绩:"<<this->score<<endl;
+
+		}
+};
+
+int main() {
+	Person ob1("tom",16,99.6);
+	ob1.show();
+	return 0;
+}
+//构造函数（无返回值)
+/普通(1)
+#include<iostream>//背 
+using namespace std;
+class a {
+	public:
+		int x,y;
+		a(int x1,int y1):x(x1),y(y1) {}
+};
+int main() {
+	a obj1(2,3);
+	cout<<obj1.x<<" "<<obj1.y;
+	return 0;
+}
+/普通(2)
+#include<iostream>//背 
+#include<algorithm>//背 
+#include <limits>
+#include <cmath>//背 
+#include <ctime>//背 
+#include <iomanip>//背 
+using namespace std;
+class start {
+	private:
+		int len,bre,hei,ve;
+	public:
+		start(int l,int b,int j,int v);
+};
+start::start(int l,int b,int j,int v) { //可以不写构造函数最好写
+	len=l;
+	bre=b;
+	hei=j;
+	ve=v;
+	cout<<len<<setw(5)<<bre<<setw(5)<<hei<<setw(5)<<ve<<setw(5);
+};
+int main() {
+	start b1(0,2,3,4);//如果不写构造函数可以不写参数
+	return 0;
+}
+/普通(2)
+#include<iostream>//背 
+#include<algorithm>//背 
+#include <limits>
+#include <cmath>//背 
+#include <ctime>//背 
+#include <iomanip>//背 
+using namespace std;
+class start {
+	private:
+		int len,bre,hei,ve;
+	public:
+		start(int l,int b,int j,int v) {
+			len=l;
+			bre=b;
+			hei=j;
+			ve=v;
+			cout<<len<<setw(5)<<bre<<setw(5)<<hei<<setw(5)<<ve<<setw(5);
+		}
+};
+int main() {
+	start b1(0,2,3,4);
+	return 0;
+}
+/构造函数在数组中的应用
+#include<iostream>//背 
+#include<algorithm>//背 
+#include <limits>
+#include <cmath>//背 
+#include <ctime>//背 
+#include <iomanip>//背 
+using namespace std;
+class start {
+	private:
+		int len,bre,hei,ve;
+	public:
+		start(int l,int b,int j,int v);
+		start() { //函数1
+			cout<<"er"<<endl;
+		}
+		start(int l) { //函数2
+			len=l;
+			cout<<len<<setw(5);
+		}
+		start(int v,int h,int b) { //函数3
+			ve=v;
+			hei=h;
+			bre=b;
+			cout<<ve<<setw(5)<<hei<<setw(5)<<bre<<setw(5);
+		}
+};
+start::start(int v,int h,int b,int l) { //函数4
+	ve=v;
+	len=l;
+	hei=h;
+	bre=b;
+	cout<<ve<<setw(5)<<hei<<setw(5)<<bre<<setw(5)<<len<<setw(5);
+}
+int main() {
+	start a[2];//只用第一个无参函数初始化
+	start a2[3]= {1,start(0,3,4),}; //只1,2,3无参函数初始化
+	start a3[4]= {1,start(0,3,4),start(0,3,4,1),}; //1,2,3,4无参函数初始化
+	return 0;
+}
+/构造类成员
+#include<iostream>
+using namespace std;
+class a {
+	public:
+		int n1;
+		a(int num):n1(num) {}
+};
+class b {
+	public:
+		int n2;
+		b(int num):n2(num) {}
+};
+class ab {
+	public:
+		a obj1;
+		b obj2;
+		ab(int num1,int num2):obj1(num1),obj2(num2) {}
+};
+int main() {
+	a o1(4);
+	b o2(3);
+	ab o3(1,2);
+	cout<<o1.n1<<endl<<o2.n2<<endl<<o3.obj1.n1<<ends<<o3.obj2.n2;
+}
+/(类型转换构造函数定义转换构造函数的目的是实现类型的自动转换只有一个参数，而且不是复制构造函数的构造函数，一般就可以看作是转换构造函数)
+1.生成默认类型转换构造函数(当需要的时候，编译系统会自动调用转换构造函数，建立一个无名的临时对象(或临时变量))
+#include<iostream>
+using namespace std;
+class Complex {
+	public:
+		double real, imag;
+		Complex( int i) {//类型转换构造函数
+			cout << "IntConstructor called" << endl;
+			real = i;
+			imag = 0;
+		}
+		Complex(double r,double i) {
+			real = r;
+			imag = i;
+		}
+};
+int main () {
+	Complex c1(7,8);
+	Complex c2 = 12;
+	c1 = 9; // 9被自动转换成一个临时Complex对象
+	cout << c1.real << "," << c1.imag << endl;
+	return 0;
+}
+2.自己写
+#include<iostream>
+using namespace std;
+class Complex {
+	public:
+		double real, imag;
+		explicit Complex( int i) {//显式类型转换构造函数
+			cout << "IntConstructor called" << endl;
+			real = i;
+			imag = 0;
+		}
+		Complex(double r,double i) {
+			real = r;
+			imag = i;
+		}
+};
+int main () {
+	Complex c1(7,8);
+	Complex c2 = Complex(12);
+	c1 = 9; // error, 9不能被自动转换成一个临时Complex对象
+	c1 = Complex(9) //ok
+	     cout << c1.real << "," << c1.imag << endl;
+	return 0;
+}
+//分配堆对象
+#include<iostream>
+using namespace std;
+class a {
+	public:
+		int n1,n2;
+		a(int num1=0,int num2=0) {
+			n1=num1;
+			n2=num2;
+		}
+};
+int main() {
+	a * p1 = new a(1,3);
+	a * p3 = new a;
+	a * p2 = new a[10];
+	p3=p1;
+	cout<<p1->n1<<" "<<p1->n2<<endl;
+	cout<<p3->n1<<" "<<p3->n2<<endl;
+	if(p1==p3) {
+		cout<<"1"<<endl;
+	} else {
+		cout<<"0"<<endl;
+	}
+	p2[0].n1=2;
+	p2[0].n2=4;
+	for(int i=0; i<10; i++) {
+		cout<<p2[i].n1<<" "<<p2[i].n2<<endl;
+	}
+	delete p1;
+	delete[] p2;
+}
+//类和指针
+#include <iostream>
+
+using namespace std;
+
+class Box {
+	public:
+		// 构造函数定义
+		Box(double l=2.0, double b=2.0, double h=2.0) {
+			cout <<"Constructor called." << endl;
+			length = l;
+			breadth = b;
+			height = h;
+		}
+		double Volume() {
+			return length * breadth * height;
+		}
+	private:
+		double length;     // Length of a box
+		double breadth;    // Breadth of a box
+		double height;     // Height of a box
+};
+
+int main(void) {
+	Box Box1(3.3, 1.2, 1.5);    // Declare box1
+	Box Box2(8.5, 6.0, 2.0);    // Declare box2
+	Box *ptrBox;                // Declare pointer to a class.
+
+	// 保存第一个对象的地址
+	ptrBox = &Box1;
+
+	// 现在尝试使用成员访问运算符来访问成员
+	cout << "Volume of Box1: " << ptrBox->Volume() << endl;
+
+	// 保存第二个对象的地址
+	ptrBox = &Box2;
+
+	// 现在尝试使用成员访问运算符来访问成员
+	cout << "Volume of Box2: " << ptrBox->Volume() << endl;
+
+	return 0;
+}
+//复制
+/复制构造函数
+1.编译器生成默认复制构造函数
+如果没有定义复制构造函数，那么编译器生成默认
+对象间赋值并不导致复制构造函数被调用
+复制构造函数。默认的复制构造函数完成复制功能如下
+class Complex {
+	private :
+		double real,imag;
+};
+Complex c1; //调用缺省无参构造函数
+Complex c2(c1);//调用缺省的复制构造函数,将 c2 初始化成和c1一样
+Complex c2(c1);
+Complex c2 = c1; //初始化语句，非赋值语句
+2.自己写
+#include<iostream>
+using namespace std;
+class obj {
+	public :
+		int a,b;
+		obj(int a1,int b1) {
+			a=a1;
+			b=b1;
+		}
+		obj(const obj & cp) { //复制构造函数可以不加const（最好加
+			a=cp.a;
+			b=cp.b;
+			cout << "Copy Constructor called";
+		}
+};
+int main() {
+	const int a=10;
+	obj o1(1,2);
+	obj o2(o1);//获得
+	obj o3(o1);//获得
+	return 0;
+}
+/浅拷贝没有也可以o1=o2(也是浅拷贝)
+浅拷贝与深拷贝的区别
+浅拷贝（默认拷贝函数）：将原对象或原数组的引用直接赋给新对象，新数组，新对象/新数组只是原对象的一个引用。
+深拷贝：创建一个新的对象和数组，将原对象的各项属性的“值”（数组的所有元素）拷贝过来，是“值”而不是引用
+数据成员中有指针时，必须要用深拷贝
+#include <iostream>
+using namespace std;
+class obj {
+
+	public:
+		int feet;             // 0 到无穷
+		int inches;           // 0 到 12
+		obj(int f, int i) {
+			feet = f;
+			inches = i;
+		}
+		void operator=(const obj &D ) { //可无const和&最好有
+			feet = D.feet;
+			inches = D.inches;
+		}
+
+};
+int main() {
+	obj o1(11, 10), o2(5, 11);
+
+	cout << "First obj : "<<o1.feet<<","<<o1.inches<<endl;
+	cout << "Second obj :"<<o2.feet<<","<<o2.inches<<endl;
+	// 使用赋值运算符
+	o1 = o2;
+	cout << "First obj : "<<o1.feet<<","<<o1.inches<<endl;
+	cout << "Second obj :"<<o2.feet<<","<<o2.inches<<endl;
+	return 0;
+}
+/深拷贝看运算符重载
+
+//析构函数(名字与类名相同，在前面加‘~’,没有参数和返回值，一个类最多只能有一个析构函数。)
+(与构造函数相反，当对象结束其生命周期，如对象所在的函数已调用完毕时，系统自动执行析构函数,也可以自加写)
+#include<iostream>
+using namespace std;
+class Ctest {
+	public:
+		int y;
+		~Ctest() {
+			cout<< "destructor called" << endl;
+		}
+};
+int main () {
+	Ctest array[2];
+	cout << "End Main" << endl;
+	return 0;
+}
+//静态成员
+/*没有this
+普通成员变量每个对象有各自的一份，而静态成员变量一共就一份，为所有对象共享,因此静态成员不需要通过对象就能访问
+必须在定义类的文件中对静态成员变量进行一次说明或初始化。否则编译能通过，链接不能通过。
+*/
+#include <iostream>
+using namespace std;
+class CRectangle {
+	private:
+		int w, h;
+		static int nTotalArea;
+		static int nTotalNumber;
+	public:
+		CRectangle(int w1,int h1) {
+			w = w1;
+			h = h1;
+			nTotalArea += w * h;
+		}
+		int print() {
+			cout<<nTotalArea;
+		}
+		static int print2() {
+			return nTotalArea;
+		}
+};
+//初始化不然报错
+int CRectangle::nTotalNumber = 0;
+int CRectangle::nTotalArea = 0;
+int main() {
+	CRectangle r1(3,3), r2(2,2);
+	r1.print();
+	cout<<endl<<CRectangle::print2()<<endl;
+	return 0;
+}
+
+//友元
+友元的关系是单向的而不是双向的。如果声明了类 B 是类 A 的友元类，不等于类 A 是类 B 的友元类，类 A 中的成员函数不能访问类 B 中的 private 成员。
+友元的关系不能传递。如果类 B 是类 A 的友元类，类 C 是类 B 的友元类，不等于类 C 是类 A 的友元类。
+/基础1
+#include<iostream>
+using namespace std;
+class B {//提前声明 B类，以便后面的A类使用
+	public:
+		void function();
+};
+class A {
+		friend void B::function();
+};
+/基础2
+#include <iostream>
+using namespace std;
+#include<iostream>
+using namespace std;
+class B {//提前声明 B类，以便后面的A类使用
+	public:
+		void function();
+};
+class A {
+		friend B;
+};
+/友元函数:
+一个类的友元函数可以访问该类的私有成员
+#include<iostream>
+/*
+友元类之间的关系不能传递，不能继承
+*/
+using namespace std;
+class CCar ; //提前声明 CCar类，以便后面的CDriver类使用
+class CDriver {
+	public:
+		void ModifyCar( CCar * pCar) ; //改装汽车
+};
+class CCar {
+	private:
+		int price;
+		friend int MostExpensiveCar( CCar cars[], int total); //声明友元
+		friend void CDriver::ModifyCar(CCar * pCar); //声明友元
+};
+void CDriver::ModifyCar( CCar * pCar) {
+	pCar->price += 1000; //汽车改装后价值增加
+}
+int MostExpensiveCar( CCar cars[],int total) { //求最贵汽车的价格
+	int tmpMax = -1;
+	for( int i = 0; i < total; ++i )
+		if( cars[i].price > tmpMax)
+			tmpMax = cars[i].price;
+	return tmpMax;
+}
+int main() {
+	return 0;
+}
+/友元类:
+如果A是B的友元类，那么A的成员函数可以访问B的私有成员。
+#include<iostream>
+/*
+友元类之间的关系不能传递，不能继承
+*/
+using namespace std;
+class CCar {
+	private:
+		int price;
+		friend class CDriver; //声明CDriver为友元类
+};
+class CDriver {
+	public:
+		CCar myCar;
+		void ModifyCar() {//改装汽车
+			myCar.price += 1000;//因CDriver是CCar的友元类，
+//故此处可以访问其私有成员
+		}
+};
+int main() {
+	return 0;
+}
+
+//成员对象和封闭类
+/执行机制
+#include<iostream>
+using namespace std;
+/有成员对象的类叫 封闭（enclosing)类
+class CTyre {//成员对象
+	public:
+		CTyre() {
+			cout << "CTyre contructor" << endl;
+		}
+		~CTyre() {
+			cout << "CTyre destructor" << endl;
+		}
+};
+class CEngine {//成员对象
+	public:
+		CEngine() {
+			cout << "CEngine contructor" << endl;
+		}
+		~CEngine() {
+			cout << "CEngine destructor" << endl;
+		}
+};
+class CCar {//封闭类(必须放最下面)
+	private:
+		CEngine engine;
+		CTyre tyre;
+	public:
+		CCar( ) {
+			cout << "CCar contructor" << endl;
+		}
+		~CCar() {
+			cout << "CCar destructor" << endl;
+		}
+};
+int main() {
+	CCar car;
+	return 0;
+}
+/赋值
+#include<iostream>
+using namespace std;
+		class CTyre { //轮胎类
+		private:
+			int radius; //半径
+			int width; //宽度
+		public:
+			CTyre(int r,int w):radius(r),width(w) { }//一种构造函数的方法如果 CCar类不定义构造函数， 则下面的语句会编译出错
+	};
+class CEngine { //引擎类
+};
+class CCar { //汽车类
+	private:
+		int price; //价格
+		CTyre tyre;
+		CEngine engine;
+	public:
+		CCar(int p,int tr,int tw );//一种构造函数的方法
+};
+CCar::CCar(int p,int tr,int w):price(p),tyre(tr, w) {
+};
+int main() {
+	CCar car(20000,17,225);
+	return 0;
+}
+//常量成员函数
+/基础
+#include<iostream>
+using namespace std;
+		/常量对象只能使用构造函数、析构函数和 有const 说明的函数(常量方法）
+		        class CTest {
+		private :
+			int n;
+		public:
+			CTest() {
+				n = 1 ;
+			}
+			int GetValue() const {
+				return n ;
+			}
+			int GetValue() {
+				return 2 * n ;
+			}
+	};
+int main() {
+	const CTest objTest1;
+	CTest objTest2;
+	cout << objTest1.GetValue() << "," <<
+	     objTest2.GetValue() ;
+	return 0;
+}
+
+//继承和派生
+/公有 私有 保护继承
+/*
+公有继承：基类成员使用原有访问权限
+保护继承：基类的公有成员是派生类的保护成员
+私有继承：基类的所有成员是派生类的私有成员
+*/
+/*直接继承*/
+#include <iostream>
+using namespace std;
+class a1 {
+	public:
+		int x,y;
+		a1(int xn,int yn) {
+			x=xn;
+			y=yn;
+		}
+		int print() {
+			return x;
+		}
+};
+class b1:public a1 {
+	public:
+		int c;
+		b1(int xn,int yn,int zn):a1(xn,yn) {
+			zn=c;
+		}
+		void print2() {
+			cout<<" "<<c<<endl;
+		}
+};
+
+class a {
+	public:
+		a(int xn,int yn) {
+			x=xn;
+			y=yn;
+		}
+		int print() {
+			return x;
+		}
+	protected:
+		int x,y;
+};
+class b:protected a {
+	public:
+		b(int xn,int yn,int zn):a(xn,yn) {
+			zn=c;
+		}
+		void print2() {
+			cout<<" "<<c<<endl;
+		}
+	protected:
+		int c;
+
+};
+
+
+class a2 {
+	public:
+		a2(int xn,int yn) {
+			x=xn;
+			y=yn;
+		}
+		int print() {
+			return x;
+		}
+	private:
+		int x,y;
+};
+class b2:private a2 {
+	public:
+		b2(int xn,int yn,int zn):a2(xn,yn) {
+			zn=c;
+		}
+		void print2() {
+			cout<<" "<<c<<endl;
+		}
+	private:
+		int c;
+
+};
+int main() {
+	/*公*/
+	b1 obj1(1,3,4);
+	cout<<obj1.print();
+	obj1.print2();
+
+	b obj2(1,3,4);/*保护*/
+	obj2.print2();
+	cout<<obj2.print();//报错
+
+	b2 obj3(1,3,4);/*私有*/
+	obj3.print2();
+	cout<<obj3.print();//报错
+	return 0;
+}
+/多继承
+#include <iostream>
+using namespace std;
+class a {
+	public:
+		int x,y;
+		a(int x1,int y1):x(x1),y(y1) {}
+		int print() {
+			cout<<x;
+		}
+};
+class b {
+	public:
+		int hp;
+		b(int x1):hp(x1) {}
+		int print() {
+			cout<<hp;
+		}
+};
+class c:public a,public b {
+	public:
+		int sp;
+		c(int v1,int v2,int v3,int v4):a(v1,v2),b(v3),sp(v4) {}
+};
+
+int main() {
+	c obj1(1,2,3,4);//构造顺序先虚函数无虚函数顺序： a->b->c
+	cout
+	        <<obj1.x<<endl
+	        <<obj1.y<<endl
+	        <<obj1.hp<<endl
+	        <<obj1.sp<<endl
+	        ;
+	obj1.a::print();//同名访问方法
+	return 0;
+}
+/间接继承机制
+#include <iostream>
+using namespace std;
+class a {
+	public:
+		int x;
+};
+class b:private a {
+		void print() {
+			cout<<x;//可以
+		}
+};
+class c:public b {
+		void print() {
+			cout<<x;//报错因为类b私有继承a所以x会被b设为私有
+		}
+};
+int main() {
+
+	return 0;
+}
+/组合
+#include <iostream>
+using namespace std;
+class a {
+	public:
+		int x,y;
+		a(int x1,int y1):x(x1),y(y1) {}
+};
+class b {
+	public:
+		a a1;
+		int z;
+		b(const a& a2,int z1):a1(a2),z(z1) {};
+};
+
+int main() {
+	a obj1(2,3);
+	cout<<obj1.x<<" "<<obj1.y<<endl;
+	b obj2(obj1,4);
+	cout<<obj2.a1.x<<" "<<obj2.a1.y<<" "<<obj2.z;
+	return 0;
+}
+/复合and继承and派生
+#include <iostream>
+using namespace std;
+class Bug {
+	public:
+		int nLegs; int nColor;
+		int nType;
+		Bug ( int legs, int color ) {
+			nLegs=legs;
+			nColor=color;
+		}
+};
+
+class Skill {
+	public:
+		Skill(int n) {
+
+		}
+};
+
+class FlyBug: public Bug {
+	public:
+		int nWings;
+		Skill sk1, sk2;
+		FlyBug( int legs, int color, int wings):Bug(legs,color),sk1(5),sk2(color) ,nWings(wings) {
+			nWings=wings;
+		}
+};
+int main() {
+	FlyBug obj(1,2,3);
+	Bug obj1(1,3);
+	cout<<obj1.nLegs<<" "<<obj1.nColor<<endl;
+	cout<<obj.nLegs<<" "<<obj.nColor<<" "<<obj.nWings<<endl;
+	return 0;
+}
+//虚函数和多态
+/*
+只有成员函数才可是虚函数
+静态，内联函数不可是虚函数
+c11前构造函数不可是虚函数
+解析函数可是虚函数可是大多时间没必要
+*/
+/多态
+#include <iostream>
+using namespace std;
+class a {
+	public:
+		int x,y;
+		a(int x1,int y1):x(x1),y(y1) {}
+		virtual int print() {
+			cout<<x;
+		}
+};
+class b {
+	public:
+		int hp;
+		b(int x1):hp(x1) {}
+		virtual int print() {
+			cout<<hp;
+		}
+};
+
+void fn(a & dy1) { //区别同名函数
+	dy1.print();
+}
+
+void fn1(b & dy1) { //区别同名函数
+	dy1.print();
+}
+
+class c:public a,public b {
+	public:
+		int sp;
+		c(int v1,int v2,int v3,int v4):a(v1,v2),b(v3),sp(v4) {}
+};
+
+int main() {
+	c obj1(1,2,3,4);
+	cout
+	        <<obj1.x<<endl
+	        <<obj1.y<<endl
+	        <<obj1.hp<<endl
+	        <<obj1.sp<<endl
+	        ;
+	fn(obj1);
+	fn1(obj1);
+	return 0;
+}
+/多态指针
+#include<iostream>
+#include<algorithm>
+using namespace std;
+class CBase {
+	public:
+		void SomeVirtualFunction() {
+			cout<<"1"<<endl;
+		}
+};
+class CDerived:public CBase {
+	public :
+		void SomeVirtualFunction() {
+			cout<<"2"<<endl;
+		}
+};
+class CDerived2:public CBase {
+	public :
+		void SomeVirtualFunction() {
+			cout<<"3"<<endl;
+		}
+};
+int main() {
+	CDerived obj1;
+	CDerived2 obj2;
+	CBase * p = & obj1;
+	CBase * p1 = & obj2;
+	CDerived * p2 = & obj1;
+	/*CDerived * p3 = & obj2;这个会报错*/
+	/*CDerived2 * p4 = & obj1;这个会报错*/
+	CDerived2 * p5 = & obj2;
+	p -> SomeVirtualFunction(); //调用哪个虚函数取决于p指向哪种类型的对象
+	p1 -> SomeVirtualFunction();//调用哪个虚函数取决于p指向哪种类型的对象
+	p2 -> SomeVirtualFunction(); //调用哪个虚函数取决于p指向哪种类型的对象
+	p5 -> SomeVirtualFunction();//调用哪个虚函数取决于p指向哪种类型的对象
+	return 0;
+}
+/虚函数和上面不一样的是这个输出2323 上面1123
+#include<iostream>
+#include<algorithm>
+using namespace std;
+class CBase {
+	public:
+		virtual void SomeVirtualFunction() {
+			cout<<"1"<<endl;    //虚函数在类的定义中，前面有 virtual 关键字的成员函函数,防重名
+		}
+};
+class CDerived:public CBase {
+	public :
+		virtual void SomeVirtualFunction() {
+			cout<<"2"<<endl;
+		}
+};
+class CDerived2:public CBase {
+	public :
+		virtual void SomeVirtualFunction() {
+			cout<<"3"<<endl;
+		}
+};
+int main() {
+	CDerived obj1;
+	CDerived2 obj2;
+	CBase * p = & obj1;
+	CBase * p1 = & obj2;
+	CDerived * p2 = & obj1;
+	/*CDerived * p3 = & obj2;这个会报错*/
+	/*CDerived2 * p4 = & obj1;这个会报错*/
+	CDerived2 * p5 = & obj2;
+	p -> SomeVirtualFunction(); //调用哪个虚函数取决于p指向哪种类型的对象
+	p1 -> SomeVirtualFunction();//调用哪个虚函数取决于p指向哪种类型的对象
+	p2 -> SomeVirtualFunction(); //调用哪个虚函数取决于p指向哪种类型的对象
+	p5 -> SomeVirtualFunction();//调用哪个虚函数取决于p指向哪种类型的对象
+	return 0;
+}
+//运算符重载
+/*
+= [] () ->必须定义为成员函数
+改变对象的运算符比如自加++应该定义为成员函数
+算数运算符最好是非成员函数
+*/
+#include<iostream>
+using namespace std;
+class zb {
+	public:
+		int x,y;
+		zb(int x1,int y1):x(x1),y(y1) {}
+		/*改变对象的运算符比如自加++应该定义为成员函数*/
+		zb & operator +=(const zb & zb1) {
+			x +=  zb1.x;
+			y +=  zb1.y;
+			return *this;
+		}
+		zb & operator -=(const zb & zb1) {
+			x -=  zb1.x;
+			y -=  zb1.y;
+			return *this;
+		}
+		zb & operator *=(const zb & zb1) {
+			x *=  zb1.x;
+			y *=  zb1.y;
+			return *this;
+		}
+		zb & operator %=(const zb & zb1) {
+			x %=  zb1.x;
+			y %=  zb1.y;
+			return *this;
+		}
+		zb & operator /=(const zb & zb1) {
+			x /=  zb1.x;
+			y /=  zb1.y;
+			return *this;
+		}
+		/*这一段代码如果是私有变量必须要，不是可以删*/
+		friend zb operator+(const zb &,const zb &);
+		friend zb operator-(const zb &,const zb &);
+		friend zb operator%(const zb &,const zb &);
+		friend zb operator*(const zb &,const zb &);
+		friend zb operator/(const zb &,const zb &);
+		friend ostream &operator<<(ostream&,zb&);// ostream是关键字
+		friend istream &operator>>(istream&,zb&);
+		/*---------*/
+};
+zb operator+(const zb & zb1,const zb & zb2) {
+	return zb(zb1.x+zb2.x,zb1.y+zb2.y);
+}
+zb operator-(const zb & zb1,const zb & zb2) {
+	return zb(zb1.x-zb2.x,zb1.y-zb2.y);
+}
+zb operator*(const zb & zb1,const zb & zb2) {
+	return zb(zb1.x*zb2.x,zb1.y*zb2.y);
+}
+zb operator/(const zb & zb1,const zb & zb2) {
+	return zb(zb1.x/zb2.x,zb1.y/zb2.y);
+}
+zb operator%(const zb & zb1,const zb & zb2) {
+	return zb(zb1.x%zb2.x,zb1.y%zb2.y);
+}
+ostream &operator << (ostream&out,zb&zb2) {
+	out<<zb2.x<<" "<<zb2.y;
+	return out;
+}
+istream &operator >> (istream&in,zb&zb2) {
+	in>>zb2.x>>zb2.y;
+	return in;
+}
+int main() {
+	zb da(2,3),db(2,5),dc(3,4);
+	cout<<da<<endl;
+	cin>>db;
+	cout<<db;
+}
+/重载运算符
+
+/深拷贝
+#include<iostream>
+using namespace std;
+class a {
+		int *x,*y;
+	public:
+		a(int x1=0,int y1=0) {
+			x =new int;
+			y=new int;
+			*y=y1 ,*x=x1;
+		}
+		~a() {
+			delete y,x;
+		}
+		a & operator=(const a & to) {
+			*x=*to.x;
+			*y=*to.y;
+			return *this;
+		}
+
+		friend ostream &operator<<(ostream&,a&);// ostream是关键字
+		friend istream &operator>>(istream&,a&);
+};
+ostream &operator << (ostream&out,a&zb2) {
+	out<< *zb2.x<<" "<< *zb2.y;
+	return out;
+}
+int main() {
+	a obj1(1,9),obj2;
+	cout<<obj1<<endl<<obj2<<endl;
+	obj2=obj1;
+	cout<<obj1<<endl<<obj2<<endl;
+	return 0;
+}
+//命名域
+#include <iostream>
+#include <windows.h>
+#include <tuple>
+#include <algorithm>
+using namespace std;
+//namespace便于管理
+namespace tom {
+	class mang{
+		public:
+			int num;
+			mang(int num1):num(num1) {};
+	};
+}
+using namespace tom;
+int main() {
+	mang(1);
+//没有namespace需要加tom::
+	return 0;
+}

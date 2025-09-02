@@ -1,0 +1,31 @@
+#include<iostream>
+#include<set>
+#include<unordered_set>//
+//集合中的每个元素只出现一次(参照数学中集合的互斥性)，并且是排好序的(默认按键值升序排列)
+using namespace std;
+int main() {
+	set<int,greater<int>> q1;
+	//降序排列，不写greater<int>默认升序排列,set的差别仅在于multiset允许一个键对应多个值下面用multiset代替 
+	multiset<int> q;
+	//无排序但是可以去重 
+	unordered_set<int> qqqqqq;
+	//降序排列，不写greater<int>默认升序排列
+	multiset<int>::iterator i;
+	cin>>n;
+	for (int i=0;i<n;i++) {
+		int num;
+		cin>>num;
+		q.insert(num);
+	}
+	for (i=q.begin();i!=q.end();i++) {
+		cout<<*i<<endl;
+	}
+	int x;
+	cout<<"查找一个值不小于x的元素和一个键值大于x的元素"<<endl<<"X=";
+	cin>>x;
+	cout<<*q.lower_bound(x)<<endl;
+	//返回一个迭代器，指向第一个键值不小于x的元素
+	cout<<*q.upper_bound(x)<<endl;
+	//返回一个迭代器，指向第一个键值大于x的元素
+	return 0;
+}

@@ -1,0 +1,29 @@
+#include <stack>
+#include <iostream>
+using namespace std; 
+ 
+int main() {
+	/*创建名为 mystack 的 int 型的栈*/
+	stack<int> mystack;
+	
+	/* 向栈内 push 元素 */
+	for (int i = 0; i < 10; i++)
+	{
+		mystack.push(i);
+	}
+ 
+	/*输出栈的大小以及栈顶元素*/
+	cout << "size is" << mystack.size() << endl;
+	cout << "top is" << mystack.top() << endl;
+ 
+	/*将栈内元素依次 pop 出栈*/
+	while (!mystack.empty())//当栈不空的时候pop出元素 
+	{
+		cout << mystack.top() << " has been removed from mystack" << endl;
+		mystack.pop();
+	}
+ 
+	cout << "size is " << mystack.size() << endl;
+ 
+	return 0;
+}

@@ -1,0 +1,85 @@
+注意迭代器（是一种指针）比如a.begin()输出需要*a.begin() 
+#include<iostream>（洛谷p3156 
+#include<vector>
+using namespace std;
+//vector<int> v(100); //v被初始化成有100个元素
+//注意：可以vector<vector<int> > a这么设多维容器，stl容器都可以这么设; 
+//自定义输出函数 
+inline int print(vector<int> v){
+for(int i=0;i<v.size();i++){
+	cout<<v[i]<<" ";//输出v1中第i项 
+}
+cout<<endl;	
+}
+ 
+int main(){
+int n,num,m;
+cin>>n>>m;
+vector<int> v1,v2(100);//设v1 v2两个int型动态数组 
+for(int i=0;i<n;i++){	
+	cin>>num;
+	v1.push_back(num);//将num放入v1的最后自动新开辟一项 
+}
+for(int i=0;i<m;i++){	
+	cin>>num;
+	v2.push_back(num-1);//将num-1放入v2的最后自动新开辟一项 
+}
+for(int i=0;i<m;i++){
+	cout<<v1[v2[i]]<<endl;//输出v1中第v2的第i项 
+} 
+cout<<v1.back()<<endl;//输出v1中最后一项  
+
+cout<<v1.front()<<endl;//输出v1中第1项
+
+v1.reserve(v1.size());//反转 
+
+cout<<v1.capacity()<<endl;//输出容器容量
+
+cout<<v1.size()<<endl;//输出容器大小（几个元素
+
+cout<<sizeof(v1)<<endl;//输出容器大小（内存大小 
+print(v1);
+
+int arr[] = {2,3,4,1,9,2,3,4,1,9};
+vector<int> v3(arr,arr+sizeof(arr)/sizeof(int)); 
+print(v3);
+
+v1.assign(v3.begin(), v3.end());//将v3拷贝给v1且重新指定v1大小 
+print(v1);
+
+v2=v1;//将v1赋给v2 
+print(v2);
+
+v1.assign(3,4);//将3个4拷贝赋值给v1且重新指定v1大小 
+print(v1);
+
+v1.resize(15,3);//重新指定v1的长度为num，若v1变长，则以默认值3填充新位置。如果v1变短，则末尾超出v1长度的元素被删除。
+print(v1);
+
+for(int i=0;i<v1.size();i++){	
+	v1[i]=i;
+}
+print(v1);
+
+v1.pop_back();//删除最后一个元素
+print(v1);
+
+v1.insert(v1.begin(), 5, 1000);//从v1.begin()项开始插入5个1000 
+print(v1);
+
+v1.erase(v1.begin(),v1.begin()+5);//从v1.begin()+5项开始删5个元素 
+print(v1);
+
+v1.insert(v1.begin()+5, 5, 1000);//从v1第5项的后面开始插入5个1000 
+print(v1);
+
+v1.clear();//删除容器中所有元素
+
+return 0;
+}
+/*
+输入数据
+10 3
+1 9 2 60 8 17 11 4 5 14
+1 5 9
+*/ 

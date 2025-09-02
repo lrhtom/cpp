@@ -1,0 +1,219 @@
+///最大值
+#include<iostream>
+#include<algorithm>
+#include<vector>
+using namespace std;
+int n;
+vector<int> v; 
+int main(){
+cin>>n;
+int num;
+int a,b,c;
+cin>>a>>b>>c;
+cout<<max({a,b,c});
+for(int i=0;i<n;i++){
+	cin>>num;
+	v.push_back(num);
+}
+cout << *max_element(v.begin(),v.end());
+	return 0; 
+} 
+///sort排列 
+//普通 
+#include<algorithm>
+#include <iostream>
+using namespace std;
+int main()
+{
+	int num[10] = {6,5,9,1,2,8,7,3,4,0};
+	sort(num,num+10,greater<int>());//第1，2个数是范围，第3个是条件不写默认小到大，从大到小排序可以写为greater<int>() 
+	for(int i=0;i<10;i++){
+		cout<<num[i]<<" ";
+	}
+  return 0;
+}
+//字符串
+从小到大
+#include <iostream>
+#include<algorithm>
+#include<string>
+using namespace std;
+int main()
+{
+  string ip;
+  cin>>ip;
+  sort(ip.begin(),ip.end());
+  cout<<ip;
+  return 0;
+} 
+
+从大到小 
+#include <iostream>
+#include<algorithm>
+#include<string>
+using namespace std;
+int main()
+{
+  string ip;
+  cin>>ip;
+  sort(ip.begin(),ip.end(),greater<int>());
+  cout<<ip;
+  return 0;
+}
+
+//自定义or结构体排序（洛谷p1093） 
+#include <iostream>
+#include <algorithm>
+#include <cstdio>
+using namespace std;
+struct s{
+	int y,s,e;
+	int all; 
+	int no;
+}as[301];
+bool f(s a1,s b1)
+{
+	if(a1.all>b1.all)
+		return true;//同意降序排序
+	else if(a1.all==b1.all && a1.y>b1.y)
+		return true;//同意降序排序
+	else if(a1.all==b1.all && a1.y==b1.y && a1.no<b1.no) 
+		return true;//同意降序排序
+	else
+		return false;//不同意排序
+}
+
+int main()
+{
+int n,tt=0;
+cin>>n;
+for(int i=0;i<n;i++){
+cin>>as[i].y>>as[i].s>>as[i].e;
+as[i].all=as[i].y+as[i].s+as[i].e;
+as[i].no=i+1;	
+}
+sort(as,as+n,f);///使用自定义sort函数排序，排序中会重复返回as和as+1项入函数进行判断 
+for(int i=0;i<5;i++){
+	cout<<as[i].no<<" "<<as[i].all<<endl;
+}; 
+}
+
+///反转字符
+#include<iostream>
+#include<algorithm>
+using namespace std;
+int main()
+{
+int boy,girl,n;
+string a;
+cin>>a; 
+reverse(a.begin(),a.end());//范围可以+- 
+ cout<<a; 
+a.clean(); 
+cin>>a; 
+reverse(a.begin()+1,a.end());//范围可以+- 
+ cout<<a;
+    return 0;
+} 
+
+///排列组合 洛谷P1706
+#include<iostream>
+#include<algorithm>
+using namespace std;
+int main()
+{
+int n,n1=1;
+cin>>n;
+int a[n];
+for(int i=1;i<=n;i++){
+a[i-1]=i;
+cout<<"    "<<a[i-1];
+}
+cout<<endl;	
+while(next_permutation(a,a+n)){
+for(int i2=0;i2<n;i2++){
+cout<<"    "<<a[i2];	
+}
+cout<<endl;	
+}	
+return 0;
+} 
+///历遍 
+#include<iostream>
+#include<algorithm>
+using namespace std;
+void print01(int val){
+	cout << val << " ";
+}
+int main(){
+	vector<int> v;
+	for (int i = 0; i < 10;i++){
+		v.push_back(i);
+	}
+	for_each(v.begin(), v.end(), print01);
+} 
+///查找
+//find(iterator beg, iterator end, value);find算法 查找元素
+/字符串 
+@param beg 容器开始迭代器
+@param end 容器结束迭代器
+@param value 查找的元素
+@return 返回查找元素的位置
+#include<iostream>
+#include<algorithm>
+using namespace std;
+int main()
+{
+    string s="98426357";
+    cout<<"字符串为："<<s<<endl;
+    int pos0=s.find('9');
+    cout<<"查到的下标："<<pos0<<endl;
+    int pos1=s.find('a');
+    cout<<"未查到返回："<<pos1<<endl;
+    return 0;
+}
+//binary_search(iterator beg, iterator end, value);binary_search算法 二分查找法	
+注意: 在无序序列中不可用
+	@param beg 容器开始迭代器
+	@param end 容器结束迭代器
+	@param value 查找的元素
+	@return bool 查找返回true 否则false
+#include<iostream>
+#include<algorithm>
+using namespace std;
+int main(){
+	vector<int> v;//可以是普通的数组 
+	
+	for (int i = 0; i < 10;i++){
+		v.push_back(i);
+	}
+	if(binary_search(v.begin(),v.end(),4)){
+		cout<<"yes";
+	}
+//count(iterator beg, iterator end, value);count算法 统计元素出现次数	
+	@param beg 容器开始迭代器
+	@param end 容器结束迭代器
+	@param  value回调函数或者谓词(返回bool类型的函数对象)
+	@return int返回元素个数
+#include<iostream>
+#include<algorithm>
+using namespace std;
+int main(){
+	vector<int> v;//可以是普通的数组 
+	
+	for (int i = 0; i < 10;i++){
+		v.push_back(i);
+	}
+cout<<count(v.begin(),v.end(),4);//元素个数
+} 
+//（前）最大公约数和（后）最小公倍数
+#include<iostream>
+#include<algorithm>
+using namespace std;
+int main()
+{
+long long int n,m;
+cin>>n>>m; 
+cout<<__gcd(n,m)<<" "<<n/__gcd(n,m)*m;
+	   return 0;
+}

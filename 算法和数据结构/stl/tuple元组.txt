@@ -1,0 +1,26 @@
+#include <iostream>
+#include <tuple>
+using namespace std;
+//元组只能定义在函数里面（有待确认 
+//元组就是一个什么都有的大杂烩数组
+int main(){
+//第一种 
+tuple<int,string,int> tp;
+cout<<get<0>(tp);
+//第二种（可以用元组修改外面的函数） 
+tuple<string,int,string,int> tp1;
+tp1 = make_tuple("Sven", 25, "Shanghai", 21);
+/*定义接收变量*/ 
+std::string name;
+std::string addr;
+int ages;
+int areaCode;
+/*命名*/ 
+std::tie(name, ages, addr, areaCode) = tp1;
+/*tie(name, ages, ignore, ignore) = tp1;//元组暂时不需要管理这么多元素时可以暂时ignore*/ 
+std::cout << "Output: " << '\n';
+std::cout << "name: " << name <<", ";
+std::cout << "addr: " << addr << ", ";
+std::cout << "ages: " << ages << ", "; 
+return 0;
+}

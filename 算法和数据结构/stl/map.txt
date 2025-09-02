@@ -1,0 +1,135 @@
+//map对于key（键）的排序
+#include<bits/stdc++.h>
+using namespace std;
+//对于map中的key进行paixu
+ 
+struct rule{
+	bool operator()(string a,string b){
+		return a>b;//对于键是string型按照从大到小排
+	}
+};
+ 
+int main()
+{
+	//map中的第三个参数其实就是排序规则，之前不写就会默认成默认排序
+	map<string,int,rule>m;
+	m["asas"]=199;
+	m["zx"]=99;
+	m["gsgus"]=878;
+	m["yuy"]=1515;
+	map<string,int,rule>::iterator it;
+	for(it=m.begin();it!=m.end();it++){
+		cout<<it->first<<" "<<it->second<<endl;
+	}
+	return 0;
+}
+#include<iostream>
+#include<map>
+using namespace std;
+//map是自动排序且有关键值对应的数据结构可以快速搜索目标 
+//map中元素是自动按key升序排序（从小到大）的,sort函数无法对map/multimap排序
+//那么就需要把map放在vector中，再对vector进行排序
+int main() {
+	map<int,string> a1;
+	//与map的差别仅在于multimap允许一个键对应多个值下面用multimap代替 
+	multimap<int, string>  a;
+	int n;
+	cout<<"几个数";
+	cin>>n;
+	for (int i=0;i<n;i++) {
+		int no;
+		string name;
+		cout<<i+1<<":";
+		cin>>no>>name;
+		cout<<endl;
+		a.insert(pair<int, string> (no, name));
+		//需要pair作为载体插入
+	}
+	cout<<"特殊插入(map的专属插入方法)"<<endl;
+	int no;
+	string name;
+	cin>>no>>name;
+	a1[no] = name;
+	for (multimap<int, string>::iterator it = a.begin(); it != a.end(); it++)//迭代器历遍 {
+		cout <<"no:" << (*it).first << " name: "<< (*it).second << endl;
+	}
+	return 0;
+}
+
+///模板P5266 【深基17.例6】学籍管理
+您要设计一个学籍管理系统，最开始学籍数据是空的，然后该系统能够支持下面的操作
+1.插入与修改，格式1 NAME SCORE：在系统中插入姓名为 NAME(由字母和数字组成不超过 20 个字符的字符串，区分大小写) ，分数SCORE的学生。如果已经有同名的学生则更新这名学生的成绩为 SCORE。如果成功插入或者修改则输出OK。
+2.查询，格式2 NAME：在系统中查询姓名为 NAME 的学生的成绩。如果没能找到这名学生则输出Not found，否则输出该生成绩。
+3.删除，格式3 NAME：在系统中删除姓名为 NAME 的学生信息。如果没能找到这名学生则输出Not found，否则输出Deleted successfully。
+4.汇总，格式4：输出系统中学生数量。
+#include<iostream>
+#include<cstring>
+#include<map>
+using namespace std;
+map<string,int> a;
+int main()
+{
+int n,op=0;
+cin>>n;
+string name;int fs;
+for(int i=0;i<n;i++){
+	cin>>op;
+	if(op==4){cout<<a.size()<<endl;}
+	else{
+	cin>>name;
+	switch(op){
+		case 1:{
+			cin>>fs;
+			a[name]=fs;
+			cout<<"OK";
+			break;
+		}
+		case 2:{
+			if(a.count(name)){cout<<a[name];}
+			else{cout<<"Not found";}
+			break;
+		}
+		case 3:{
+			if(a.count(name)){
+			a.erase(name);
+				cout<<"Deleted successfully";
+			}
+			else{cout<<"Not found";}
+			break;
+		}
+	}	
+			cout<<endl;	
+	}
+
+}
+    return 0;
+}
+//vector去重和统计相同的数据 
+#include<iostream>
+#include<algorithm>
+#include<vector>
+#include<string>
+#include<queue>
+#include<deque>
+#include<map>
+using namespace std;
+map <vector<int>,int> a;
+int main(){
+int n;
+int m;
+int num;
+cin>>n;
+for(int i=0;i<n;i++){
+	cin>>m;
+	vector<int> v;
+	for(int i2=0;i2<m;i2++){
+		cin>>num;v.push_back(num);	
+	}
+	a[v]++;
+}
+for(auto i=a.begin();i!=a.end();i++){
+	cout<< (i->second)<<endl;
+}
+return 0;	
+} 
+

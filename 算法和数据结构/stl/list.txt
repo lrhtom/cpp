@@ -1,0 +1,102 @@
+#include <iostream>
+#include <windows.h>
+#include <list>
+#include <algorithm>
+using namespace std;
+class node{
+	public:
+	string name;
+	int fs;
+	node(string names,int f):name(names),fs(f){}
+};list<node> ls;
+
+inline void f_nfind(){cout<<"not find"<<endl;}
+/*
+10
+qwe 123
+tom 123
+fgh 21
+dfger 123
+sd231 23
+dsfa 234
+ewr 123
+qwe 123
+qwe 1
+wer 12
+*/
+bool cmp(const node & aa,const node & ab){
+	return aa.fs < aa.fs;
+}
+
+bool cmp1(const node & aa,const node & ab){
+	return aa.name > aa.name;
+}
+
+void f_print(){
+	int i=1;
+for(auto q=ls.begin();q!=ls.end();q++){
+cout<<"no:"<<i<<endl<<"name:"<<q->name<<endl<<"score:"<<q->fs<<endl;i++;
+}
+}
+
+inline void inputs(){
+	string ns;int fsd;
+	cout<<"name:";
+	cin>>ns;
+	cout<<"scroe:";
+	cin>>fsd;
+	ls.push_back(node(ns,fsd));	
+}
+
+int main(){
+int n,m;
+cout<<"how many:";
+cin>>n;
+for(int i=1;i<=n;i++){cout<<"inputs no "<<i<<" studies"<<endl;inputs();}
+while(1){
+	system("cls");
+	int op;
+	cout<<"input what you want:"<<endl<<"1.erase"<<endl<<"2.input"<<endl<<"3.sort"<<endl<<"4.find"<<endl<<"5.print"<<endl;
+	cin>>op;
+	system("cls");
+	if(op==1){
+		int op2;
+		cout<<"1:name to find 2:score to find";
+		cin>>op2;
+		cout<<"input:";
+		if(op2==1){
+			string inputs;int j=0;cin>>inputs;
+			for(auto q=ls.begin();q!=ls.end();q++){
+				if(q->name==inputs){j++;ls.erase(q);break;}	
+			}		
+			if(j==0){f_nfind();}	
+			else{f_print();}		
+		}
+			else{
+			int inputs;int j=0;cin>>inputs;
+			for(auto q=ls.begin();q!=ls.end();q++){	
+				if(q->fs==inputs){j++;ls.erase(q);break;}	
+			}		
+			if(j==0){f_nfind();}
+			else{f_print();}			
+		}
+
+	}
+	else if(op==2){inputs();f_print();}
+	else if(op==3){
+		int op2;
+		cout<<"1:name to sort 2:score to sort";
+		cin>>op2;
+		if(op2){ls.sort(cmp);}
+		else{ls.sort(cmp1);}
+		f_print();	
+	}
+	else if(op==4){
+		
+	}
+	else if(op==5){f_print();}
+	system("pause");
+}
+
+return 0;
+}

@@ -1,0 +1,65 @@
+//约瑟夫问题
+//n 个人围成一圈，从第一个人开始报数,数到 mm 的人出列，再由下一个人重新从 11 开始报数，数到 mm 的人再出圈，依次类推，直到所有的人都出圈，请输出依次出圈人的编号。
+#include<iostream>
+#include<queue>
+using namespace std;
+queue<int> a;
+int main()
+{
+/* 
+q.front();		//获取队首
+q.back();		//获取队尾
+q.push();		//插入元素,x表示要插入的值,什么都行（但是类型必须和定义的相同）
+q.pop();		//将队头弹出,无返回值
+q.size();		//返回队列里有多少个元素
+q.empty();		//如果队列为空，返回true，否则返回false（ 等同于q.size()==0 ）
+q.swap();		//交换q和q2里面的值(q2需要和q是一个类型)
+*/ 
+	int b,c,d,e=1,f=0;
+	cin>>b>>c;
+	for(int i=1;i<=b;i++)
+	{
+		a.push(i);//模拟队列 
+	}
+	while(!a.empty())
+	{
+		if(e==c)//如果这个人正好被踢 
+		{
+			cout<<a.front()<<" ";//先输出 
+			a.pop();//再删除 
+			e=1;//再从1开始报数 
+		}
+		else if(e!=c)//如果不被剔除(循环) 
+		{
+			e++;//报的数+1 
+			a.push(a.front());//先把head压进队尾
+			a.pop();//再把head删除 
+		}
+	}
+	return 0; 
+}
+//优先队列（就是和set差不多但是不排重且默认小-》大） 
+/堆模拟 
+#include<iostream>
+#include<queue>
+using namespace std;
+const int sl=101;
+char a[sl][sl];int n;
+int main(){
+priority_queue<int,vector<int>,greater<int> > q1;//大->小只写int是小->大 
+cin>>n;
+int num,op;
+for(int i=0;i<n;i++){
+	cin>>op;
+	if(op==1){
+	cin>>num;
+	q1.push(num);		
+	}
+	else if(op==2){
+	cout<<q1.top()<<endl;
+	}
+	else if(op==3){
+		q1.pop();
+	}
+}
+}  
